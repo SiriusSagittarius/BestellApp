@@ -1,0 +1,103 @@
+{
+  "foodlist": [
+    {
+      "category": "Burger & Sandwiches",
+      "items": [
+        {
+          "id": 101,
+          "name": "Classic Burger",
+          "price": 9.5,
+          "description": "Saftiges Rindfleisch mit Tomaten, Gurken und hausgemachter Sauce.",
+          "image": "./img/burger/101.jpg"
+        },
+        {
+          "id": 102,
+          "name": "BBQ Bacon Burger",
+          "price": 11.9,
+          "description": "Mit krossem Speck, Röstzwiebeln und rauchiger BBQ-Sauce.",
+          "image": "./img/burger/102.jpg"
+        },
+        {
+          "id": 103,
+          "name": "Chicken Sandwich",
+          "price": 8.5,
+          "description": "Gegrilltes Hähnchenbrustfilet mit Salat und Mayonnaise.",
+          "image": "./img/burger/103.jpg"
+        },
+        {
+          "id": 104,
+          "name": "Veggie Burger",
+          "price": 10.5,
+          "description": "Hausgemachtes Gemüse-Patty mit Avocado-Creme.",
+          "image": "./img/burger/104.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Pizza (30cm)",
+      "items": [
+        {
+          "id": 201,
+          "name": "Pizza Margherita",
+          "price": 8.0,
+          "description": "Klassisch mit Tomatensauce, Mozzarella und frischem Basilikum.",
+          "image": "./img/pizza/201.jpg"
+        },
+        {
+          "id": 202,
+          "name": "Pizza Salami",
+          "price": 9.5,
+          "description": "Mit würziger Rindersalami und extra Käse.",
+          "image": "./img/pizza/202.jpg"
+        },
+        {
+          "id": 203,
+          "name": "Pizza Tonno",
+          "price": 10.5,
+          "description": "Mit Thunfisch und roten Zwiebeln.",
+          "image": "./img/pizza/203.jpg"
+        },
+        {
+          "id": 204,
+          "name": "Pizza Funghi",
+          "price": 9.0,
+          "description": "Mit frischen Champignons und Knoblauchöl.",
+          "image": "./img/pizza/204.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Salat",
+      "items": [
+        {
+          "id": 301,
+          "name": "Gemischter Salat",
+          "price": 6.5,
+          "description": "Frischer Blattsalat mit Gurken, Tomaten und Karotten.",
+          "image": "./img/salat/301.jpg"
+        },
+        {
+          "id": 302,
+          "name": "Caesar Salat",
+          "price": 9.9,
+          "description": "Römersalat mit Parmesan, Croutons und Caesar-Dressing.",
+          "image": "./img/salat/302.jpg"
+        },
+        {
+          "id": 303,
+          "name": "Griechischer Salat",
+          "price": 8.9,
+          "description": "Mit Oliven, Schafskäse, Peperoni und Zwiebeln.",
+          "image": "./img/salat/303.jpg"
+        },
+        {
+          "id": 304,
+          "name": "Italienischer Salat",
+          "price": 9.5,
+          "description": "Großer Salat mit Schinken, Ei und Käse.",
+          "image": "./img/salat/304.jpg"
+        }
+      ]
+    }
+  ]
+}
