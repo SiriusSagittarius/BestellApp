@@ -1,0 +1,68 @@
+
+.header {
+  background-color: var(--primary-color);
+  height: clamp(40px, 12vw, 128px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(20px, 8vw, 100px);
+}
+
+.header-box {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.header-logo {
+  height: clamp(20px, 6vw, 60px);
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+}
+
+
+.header-box {
+  display: flex;
+  align-items: center;
+}
+.header {
+  background-color: var(--primary-color);
+  height: clamp(40px, 12vw, 128px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  padding: 0 clamp(20px, 8vw, 100px);
+}
+
+.header-box {
+  display: flex;
+  align-items: center;
+}
+
+.hamburger-menu {
+  width: 30px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.hamburger-menu span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--white);
+  border-radius: 3px;
+}

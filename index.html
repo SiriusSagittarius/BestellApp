@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Palanquin+Dark:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>BurgerHaase</title>
+    <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="styles/foods.css" />
+    <link rel="stylesheet" href="styles/basket.css" />
+    <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/header.css" />
+    <link rel="stylesheet" href="styles/hero.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/mobile.css" />
+  </head>
+  <body onload="loadFoodData()">
+    <header class="header">
+      <div class="header-box">
+        <img
+          src="./img/main/logo_small.png"
+          alt="Bestell APP Logo"
+          class="header-logo"
+        />
+      </div>
+
+      <div class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <div class="hero-section">
+      <img
+        src="./img/main/hero.jpg"
+        alt="Restaurant Banner"
+        class="hero-banner"
+      />
+
+      <div class="hero-logo-wrapper">
+        <img
+          src="./img/main/round_logo.png"
+          alt="Restaurant Logo"
+          class="hero-logo-round"
+        />
+      </div>
+
+      <div class="restaurant-title">
+        <h1><span>Burger</span>Haase</h1>
+        <p>⭐ 4.8 (250+)</p>
+        <p>
+          „Um unseren hohen Qualitätsanforderungen gerecht zu werden, verwenden
+          wir ausschließlich Fleisch aus eigener Herstellung. Produkt kann Spuren von
+          Holz, Leim oder herkömmlichen Bodendreck enthalten."
+        </p>
+      </div>
+    </div>
+    <main class="main-container">
+      <div class="content" id="content"></div>
+      <div class="contentA" id="contentA"></div>
+    </main>
+
+    <footer>
+      <p>© 2024 BurgerHaase | Imprint | Cookie Preferences</p>
+    </footer>
+
+    <button
+      id="mobile-basket-btn"
+      class="mobile-basket-btn"
+      onclick="toggleBasket()"
+    >
+      Warenkorb anzeigen (<span id="mobile-basket-count">0</span>)
+    </button>
+    <aside id="basket" class="basket-container">
+      <div class="basket-header">
+        <h2>Warenkorb</h2>
+        <button class="close-basket-btn" onclick="toggleBasket()">×</button>
+      </div>
+      <div id="basket-items"></div>
+      <div id="basket-totals"></div>
+    </aside>
+    <nav class="bottom-nav">
+      <div class="nav-item active" onclick="location.reload()">
+        <img src="./img/nav/home.png" alt="Home" class="nav-icon-std" />
+        <img src="./img/nav/hover-home.png" alt="Home" class="nav-icon-hover" />
+      </div>
+
+      <div class="nav-item">
+        <img src="./img/nav/profile.png" alt="Profile" class="nav-icon-std" />
+        <img
+          src="./img/nav/hover-profile.png"
+          alt="Profil"
+          class="nav-icon-hover"
+        />
+      </div>
+
+      <div class="nav-item" onclick="toggleCategoryView()">
+        <img src="./img/nav/card.png" alt="Speiseplan" class="nav-icon-std" />
+        <img
+          src="./img/nav/hover-card.png"
+          alt="Speiseplan"
+          class="nav-icon-hover"
+        />
+      </div>
+
+      <div class="nav-item" onclick="toggleBasket()">
+        <img src="./img/nav/cart.png" alt="Warenkorb" class="nav-icon-std" />
+        <img
+          src="./img/nav/hover-cart.png"
+          alt="Warenkorb"
+          class="nav-icon-hover"
+        />
+      </div>
+    </nav>
+    <script src="./templates/getCategoryTemplate.js"></script>
+    <script src="./templates/getBasketItemTemplate.js"></script>
+    <script src="./templates/getBasketTotalTemplate.js"></script>
+    <script src="./templates/getFoodItemTemplate.js"></script>
+    <script src="./scripts/script.js"></script>
+  </body>
+</html>

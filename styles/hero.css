@@ -1,0 +1,100 @@
+.hero-section {
+  position: relative;
+  text-align: center;
+  margin-bottom: 40px;
+  background-color: white;
+  padding-bottom: 20px;
+  max-width: 1440px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-image-container {
+  position: relative;
+  width: 100%;
+}
+
+.hero-banner {
+  width: 100%;
+  height: 100%;
+  min-height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.hero-logo-wrapper {
+  position: absolute;
+  top: clamp(180px, 26.5vw, 380px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: white;
+  padding: 0px;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+@media (max-width: 670px) {
+  .hero-logo-wrapper {
+    display: none;
+  }
+}
+.hero-logo-round {
+  width: clamp(120px, 14vw, 200px);
+  height: clamp(120px, 14vw, 200px);
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.restaurant-title {
+  margin-top: clamp(60px, 8vw, 110px);
+  padding: 5px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.restaurant-title h1 {
+  margin: 0;
+  font-family: "Palanquin Dark", sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  color: var(--text-dark);
+}
+
+.restaurant-title h1 span {
+  color: var(--primary-color);
+}
+
+.restaurant-title p {
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 24px;
+  margin: 0;
+}
+
+.restaurant-title p:last-child {
+  width: 75%;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #666;
+}
+
+@media (max-width: 900px) {
+  .hero-banner {
+    min-height: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .restaurant-title h1 {
+    font-size: 32px;
+  }
+}
