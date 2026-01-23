@@ -1,0 +1,140 @@
+@media (max-width: 950px) {
+  .food-section {
+    align-items: center;
+  }
+
+  .food-card {
+    margin-left: auto;
+    margin-right: auto;
+    width: 95%;
+    max-width: 715px;
+    height: auto;
+    min-height: 140px;
+  }
+
+  .food-image {
+    height: auto;
+    min-height: 120px;
+    object-fit: contain;
+  }
+}
+@media (max-width: 768px) {
+  .main-container {
+    padding: 10px 0;
+  }
+
+  .category-header {
+    height: 50px;
+    font-size: 1.2rem;
+    margin-top: 30px;
+    padding-left: 20px;
+  }
+
+  .category-icon {
+    height: 70px;
+    left: 10px;
+  }
+}
+@media (max-width: 670px) {
+  .hero-logo-wrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .menu-close,
+  .category-header {
+    padding-left: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #basket {
+    width: 100%;
+    right: -100%;
+    border-radius: 20px 20px 0 0;
+    top: auto;
+    bottom: 0;
+    height: 85vh;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  #basket.show {
+    right: 0;
+    transform: translateY(0);
+  }
+  .food-card {
+    flex-direction: column;
+    height: auto;
+    text-align: center;
+    padding: 15px;
+  }
+  .food-info-center {
+    align-items: center;
+    width: 100%;
+  }
+
+  .food-image {
+    width: 100%;
+    height: auto;
+    min-height: 120px;
+    margin-bottom: 10px;
+  }
+
+  .food-card-header {
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 5px;
+    text-align: left;
+  }
+
+  .food-description {
+    text-align: center;
+    padding-right: 0;
+    max-width: 100%;
+  }
+  .admin-overlay {
+    width: 100%;
+    height: 100%;
+    left: 0;
+  }
+
+  body,
+  html {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .add-btn {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+    padding: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .menu-close {
+    display: block;
+  }
+
+  .menu-open {
+    display: none;
+  }
+}
+@media (max-width: 275px) {
+  .menu-close {
+    display: none;
+  }
+
+  .menu-open {
+    display: none;
+  }
+
+  .category-wrapper:not(:first-child) {
+    display: none;
+  }
+}
+
+@media (max-width: 150px) {
+}

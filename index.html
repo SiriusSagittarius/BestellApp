@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="styles/header.css" />
     <link rel="stylesheet" href="styles/hero.css" />
     <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/media.css" />
+    <link rel="stylesheet" href="styles/menu.css" />
     <link rel="stylesheet" href="styles/mobile.css" />
   </head>
   <body onload="loadFoodData()">
@@ -29,7 +31,7 @@
         />
       </div>
 
-      <div class="hamburger-menu" onclick="toggleSidebar()">
+      <div class="hamburger-menu" onclick="toggleAdminMenu()">
         <span></span>
         <span></span>
         <span></span>
@@ -55,15 +57,13 @@
         <h1><span>Burger</span>Haase</h1>
         <p>⭐ 4.8 (250+)</p>
         <p>
-          „Um unseren hohen Qualitätsanforderungen gerecht zu werden, verwenden
-          wir ausschließlich Fleisch aus eigener Herstellung. Produkt kann Spuren von
-          Holz, Leim oder herkömmlichen Bodendreck enthalten."
+          „Je höher der Preis, desto edler die Speise – hier sind alle glücklich! Wir verwenden ausschließlich Fleisch von unbekannter Herkunft. Dadurch sichern wir uns einen saugünstigen Preis. Um dir ein edles Gefühl beim Speisen zu vermitteln, werten wir den Artikel dann einfach auf, indem wir ihn für mindestens das 15-Fache verkaufen. Produkt kann Spuren von Holz, Leim oder herkömmlichem Bodendreck enthalten.“
         </p>
       </div>
     </div>
     <main class="main-container">
-      <div class="content" id="content"></div>
-      <div class="contentA" id="contentA"></div>
+      <div class="menu-close" id="menu.close"></div>
+      <div class="menu-open" id="menu.open"></div>
     </main>
 
     <footer>
@@ -75,13 +75,9 @@
       class="mobile-basket-btn"
       onclick="toggleBasket()"
     >
-      Warenkorb anzeigen (<span id="mobile-basket-count">0</span>)
+      Warenkorb(<span id="mobile-basket-count">0</span>)
     </button>
     <aside id="basket" class="basket-container">
-      <div class="basket-header">
-        <h2>Warenkorb</h2>
-        <button class="close-basket-btn" onclick="toggleBasket()">×</button>
-      </div>
       <div id="basket-items"></div>
       <div id="basket-totals"></div>
     </aside>
@@ -118,10 +114,22 @@
         />
       </div>
     </nav>
+    <div id="admin-overlay" class="admin-overlay" style="display: none">
+      <div class="overlay-content">
+        <span class="close-overlay" onclick="toggleAdminMenu()">×</span>
+        <iframe
+          src="menu.html"
+          frameborder="0"
+          width="100%"
+          height="100%"
+        ></iframe>
+      </div>
+    </div>
     <script src="./templates/getCategoryTemplate.js"></script>
     <script src="./templates/getBasketItemTemplate.js"></script>
     <script src="./templates/getBasketTotalTemplate.js"></script>
     <script src="./templates/getFoodItemTemplate.js"></script>
     <script src="./scripts/script.js"></script>
+    <script src="./scripts/basket.js"></script>
   </body>
 </html>

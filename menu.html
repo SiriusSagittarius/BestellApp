@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foodlist Manager (Create,Edit & Delete)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        background-color: #f0f2f5;
+        color: #333;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      h3 {
+        margin-top: 0;
+        color: #444;
+        border-left: 4px solid #007bff;
+        padding-left: 10px;
+      }
+
+      .section {
+        margin-bottom: 25px;
+        padding: 20px;
+        border: 1px solid #e1e4e8;
+        border-radius: 8px;
+        background: #fafafa;
+      }
+
+      .input-group {
+        margin-bottom: 15px;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 15px;
+        align-items: center;
+      }
+      label {
+        font-weight: 600;
+        color: #555;
+      }
+      input,
+      select,
+      textarea {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+      input[readonly] {
+        background-color: #f8f9fa;
+        color: #d9534f;
+        font-weight: bold;
+      }
+
+      button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        transition: all 0.2s;
+      }
+      .btn-add {
+        background-color: #007bff;
+        color: white;
+        width: 100%;
+      }
+      .btn-download {
+        background-color: #28a745;
+        color: white;
+        width: 100%;
+        margin-top: 10px;
+        font-size: 18px;
+      }
+      .btn-delete {
+        background-color: #dc3545;
+        color: white;
+      }
+      .btn-clear {
+        background-color: #6c757d;
+        color: white;
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+      .btn-help {
+        background-color: #ffc107;
+        color: #333;
+        font-size: 12px;
+        padding: 6px 12px;
+        margin-right: 10px;
+      }
+      button:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+
+      .help-box {
+        background-color: #fff3cd;
+        border-left: 5px solid #ffc107;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        display: none;
+      }
+      pre {
+        background: #2d2d2d;
+        color: #9cdcfe;
+        padding: 15px;
+        overflow-x: auto;
+        border-radius: 6px;
+        max-height: 250px;
+        font-size: 13px;
+      }
+      .file-upload-zone {
+        border: 2px dashed #007bff;
+        padding: 20px;
+        text-align: center;
+        border-radius: 8px;
+        background: #f0f7ff;
+        margin-bottom: 25px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>
+        <span>🍔 Foodlist Manager Pro</span>
+        <div>
+          <button class="btn-help" onclick="toggleHelp()">❓ Hilfe</button>
+          <button class="btn-clear" onclick="clearStorage()">
+            🗑️ Alles Reset
+          </button>
+        </div>
+      </h2>
+
+      <div id="helpBox" class="help-box">
+        <h4>📂 ZIP-Workflow:</h4>
+        <p style="font-size: 0.9em">
+          ZIP exportieren -> Im Download-Ordner öffnen ->
+          <code>foodlist.json</code> und Ordner <code>img</code> in deinen
+          Projektordner ziehen -> Bestehende Dateien überschreiben.
+        </p>
+      </div>
+
+      <div class="file-upload-zone">
+        <h3>1. Projekt laden</h3>
+        <input type="file" id="fileInput" accept=".json" />
+      </div>
+
+      <div class="section">
+        <h3>2. Neuen Eintrag hinzufügen</h3>
+        <div class="input-group">
+          <label>Kategorie:</label>
+          <select id="categorySelect" onchange="calculateNextId()"></select>
+        </div>
+        <div class="input-group">
+          <label>Auto-ID:</label>
+          <input type="number" id="id" readonly />
+        </div>
+        <div class="input-group">
+          <label>Name:</label>
+          <input type="text" id="name" placeholder="z.B. Chili Burger" />
+        </div>
+        <div class="input-group">
+          <label>Preis (€):</label>
+          <input type="number" step="0.10" id="price" placeholder="9.50" />
+        </div>
+        <div class="input-group">
+          <label>Beschreibung:</label>
+          <textarea id="description"></textarea>
+        </div>
+        <div class="input-group">
+          <label>Bild:</label>
+          <input
+            type="file"
+            id="imageUpload"
+            accept="image/*"
+            onchange="updatePathPreview()"
+          />
+        </div>
+        <button class="btn-add" onclick="addItem()">Eintrag hinzufügen</button>
+      </div>
+
+      <div
+        class="section"
+        style="border-color: #f5c6cb; background-color: #fff5f5"
+      >
+        <h3>3. Eintrag entfernen</h3>
+        <div class="input-group" style="grid-template-columns: 1fr 1fr 1fr">
+          <label for="deleteId">ID zum Löschen:</label>
+          <input type="number" id="deleteId" placeholder="z.B. 105" />
+          <button class="btn-delete" onclick="deleteItemById()">
+            Eintrag löschen
+          </button>
+        </div>
+        <p style="font-size: 0.8em; color: #888; margin-top: 5px">
+          Hinweis: Das Löschen entfernt das Gericht aus der JSON-Liste.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>4. Export</h3>
+        <pre id="jsonOutput">Warte auf Daten...</pre>
+        <button class="btn-download" onclick="downloadZip()">
+          📦 Als ZIP exportieren
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let mainData = { foodlist: [] };
+      let pendingImages = [];
+
+      const categoryMapping = {
+        burger: 100,
+        pizza: 200,
+        salat: 300,
+        drinks: 400,
+        getränke: 400,
+      };
+
+      window.onload = function () {
+        const savedData = localStorage.getItem("foodlistData");
+        if (savedData) {
+          mainData = JSON.parse(savedData);
+          initApp();
+        }
+      };
+
+      function initApp() {
+        updateCategoryDropdown();
+        calculateNextId();
+        updatePreview();
+      }
+
+      function toggleHelp() {
+        const box = document.getElementById("helpBox");
+        box.style.display = box.style.display === "block" ? "none" : "block";
+      }
+
+      document
+        .getElementById("fileInput")
+        .addEventListener("change", function (event) {
+          const file = event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            mainData = JSON.parse(e.target.result);
+            saveToLocalStorage();
+            initApp();
+          };
+          reader.readAsText(file);
+        });
+
+      function updateCategoryDropdown() {
+        const select = document.getElementById("categorySelect");
+        const currentVal = select.value;
+        select.innerHTML = "";
+        mainData.foodlist.forEach((cat, index) => {
+          const option = document.createElement("option");
+          option.value = index;
+          option.text = cat.category;
+          select.appendChild(option);
+        });
+        if (currentVal !== "") select.value = currentVal;
+      }
+
+      function calculateNextId() {
+        const catSelect = document.getElementById("categorySelect");
+        if (catSelect.value === "" || !mainData.foodlist[catSelect.value])
+          return;
+
+        const catName =
+          catSelect.options[catSelect.selectedIndex].text.toLowerCase();
+        let baseId = 0;
+        for (let key in categoryMapping) {
+          if (catName.includes(key)) {
+            baseId = categoryMapping[key];
+            break;
+          }
+        }
+        if (baseId === 0) baseId = (parseInt(catSelect.value) + 1) * 100;
+
+        let maxSubId = baseId;
+        mainData.foodlist.forEach((cat) => {
+          if (cat.items) {
+            cat.items.forEach((item) => {
+              if (item.id >= baseId && item.id < baseId + 100) {
+                if (item.id > maxSubId) maxSubId = item.id;
+              }
+            });
+          }
+        });
+        document.getElementById("id").value = maxSubId + 1;
+      }
+
+      function updatePathPreview() {
+        // (Wird intern für den Pfad genutzt)
+      }
+
+      function cleanFolderName(name) {
+        let clean = name.toLowerCase();
+        if (clean.includes("burger")) return "burger";
+        if (clean.includes("pizza")) return "pizza";
+        if (clean.includes("salat")) return "salat";
+        if (clean.includes("drink") || clean.includes("getränk"))
+          return "drinks";
+        return clean
+          .replace(/ /g, "_")
+          .replace(/ä/g, "ae")
+          .replace(/ö/g, "oe")
+          .replace(/ü/g, "ue");
+      }
+
+      function addItem() {
+        const catIndex = document.getElementById("categorySelect").value;
+        const id = parseInt(document.getElementById("id").value);
+        const name = document.getElementById("name").value;
+        const price = document.getElementById("price").value;
+        const desc = document.getElementById("description").value;
+        const fileInput = document.getElementById("imageUpload");
+
+        if (catIndex === "" || !name || !price) {
+          alert("Name und Preis fehlen!");
+          return;
+        }
+
+        let folderName = cleanFolderName(mainData.foodlist[catIndex].category);
+        let ext = ".jpg";
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          ext = file.name.substring(file.name.lastIndexOf("."));
+          pendingImages.push({
+            file: file,
+            folder: `img/${folderName}`,
+            filename: id + ext,
+          });
+        }
+
+        const newItem = {
+          id: id,
+          name: name,
+          price: parseFloat(price),
+          description: desc,
+          image: `./img/${folderName}/${id}${ext}`,
+        };
+
+        if (!mainData.foodlist[catIndex].items)
+          mainData.foodlist[catIndex].items = [];
+        mainData.foodlist[catIndex].items.push(newItem);
+
+        saveToLocalStorage();
+        updatePreview();
+
+        document.getElementById("name").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("imageUpload").value = "";
+        calculateNextId();
+      }
+
+      // --- NEUE LÖSCH-FUNKTION ---
+      function deleteItemById() {
+        const idToDelete = parseInt(document.getElementById("deleteId").value);
+        if (isNaN(idToDelete)) {
+          alert("Bitte eine gültige ID eingeben.");
+          return;
+        }
+
+        let found = false;
+        if (
+          confirm(
+            `Möchtest du den Eintrag mit der ID ${idToDelete} wirklich löschen?`,
+          )
+        ) {
+          mainData.foodlist.forEach((category) => {
+            if (category.items) {
+              const initialLength = category.items.length;
+              category.items = category.items.filter(
+                (item) => item.id !== idToDelete,
+              );
+              if (category.items.length < initialLength) found = true;
+            }
+          });
+
+          if (found) {
+            // Auch aus der Bilder-Warteschlange löschen, falls vorhanden
+            pendingImages = pendingImages.filter(
+              (img) => !img.filename.startsWith(idToDelete + "."),
+            );
+
+            saveToLocalStorage();
+            updatePreview();
+            calculateNextId();
+            document.getElementById("deleteId").value = "";
+            alert(`Eintrag ${idToDelete} wurde gelöscht.`);
+          } else {
+            alert(`ID ${idToDelete} wurde nicht gefunden.`);
+          }
+        }
+      }
+
+      function saveToLocalStorage() {
+        localStorage.setItem("foodlistData", JSON.stringify(mainData));
+      }
+
+      function clearStorage() {
+        if (confirm("Alle Änderungen im Browser löschen?")) {
+          localStorage.removeItem("foodlistData");
+          location.reload();
+        }
+      }
+
+      function updatePreview() {
+        document.getElementById("jsonOutput").textContent = JSON.stringify(
+          mainData,
+          null,
+          2,
+        );
+      }
+
+      function downloadZip() {
+        const zip = new JSZip();
+        zip.file("foodlist.json", JSON.stringify(mainData, null, 2));
+        pendingImages.forEach((img) => {
+          zip.file(`${img.folder}/${img.filename}`, img.file);
+        });
+        zip.generateAsync({ type: "blob" }).then(function (content) {
+          saveAs(content, "foodlist_update.zip");
+        });
+      }
+    </script>
+  </body>
+</html>

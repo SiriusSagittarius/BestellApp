@@ -1,111 +1,114 @@
 let allFoods = [];
 let basket = [];
+let activeIndex = null;
 
 async function loadFoodData() {
-  const resp = await fetch("./foodlist.json");
-  const data = await resp.json();
-  allFoods = data.foodlist;
-  renderFoodList(allFoods);
+  try {
+    const resp = await fetch("./foodlist.json");
+    const data = await resp.json();
+    allFoods = data.foodlist;
+    renderFoodList(allFoods);
+  } catch (error) {
+    console.error("Fehler beim Laden der Daten:", error);
+  }
+}
+
+function getIcon(categoryName) {
+  if (categoryName.includes("Burger")) {
+    return "./img/main/burger.png";
+  }
+  if (categoryName.includes("Pizza")) {
+    return "./img/main/pizza.png";
+  }
+  if (categoryName.includes("Salat")) {
+    return "./img/main/salat.png";
+  }
+  return "";
 }
 
 function renderFoodList(list) {
-  const content = document.getElementById("content");
-  content.innerHTML = list
+  const openMenu = document.getElementById("menu.open");
+  openMenu.innerHTML = list
     .map((category, i) => getCategoryTemplate(category, i))
     .join("");
 }
 
-function toggleCategory(index) {
-  const cat = document.getElementById(`cat-${index}`);
-  cat.classList.toggle("open");
-}
-function updateBasket() {
-  renderBasket();
-  let totalAmount = basket.reduce((sum, item) => sum + item.amount, 0);
 
-  const mobileCount = document.getElementById("mobile-basket-count");
-  const mobileBtn = document.getElementById("mobile-basket-btn"); // Den Button selektieren
 
-  if (mobileCount) mobileCount.innerText = totalAmount;
 
-  // Logik: Anzeigen, wenn Produkte vorhanden sind
-  if (mobileBtn) {
-    if (basket.length > 0) {
-      mobileBtn.style.display = "flex"; // Oder "block", je nach Design
-    } else {
-      mobileBtn.style.display = "none";
-    }
-  }
-}
-function addToBasket(id) {
-  // Helferfunktion um das Gericht in der verschachtelten Liste zu finden
-  let item = null;
+function findFoodById(id) {
   for (let cat of allFoods) {
     let found = cat.items.find((i) => i.id === id);
-    if (found) {
-      item = found;
-      break;
-    }
+    if (found) return found;
   }
-
-  let basketItem = basket.find((i) => i.id === id);
-  if (basketItem) {
-    basketItem.amount++;
-  } else {
-    basket.push({ ...item, amount: 1 });
-  }
-  updateBasket();
 }
 
-function renderBasket() {
-  let basketContainer = document.getElementById("basket-items");
-  basketContainer.innerHTML = "";
-  basket.forEach((item, index) => {
-    basketContainer.innerHTML += getBasketItemTemplate(item, index);
-  });
-  renderBasketTotals();
-}
 
-function changeAmount(index, delta) {
-  basket[index].amount += delta;
-  if (basket[index].amount <= 0) {
-    basket.splice(index, 1);
+
+
+
+function changeActiveQty(change) {
+  if (activeIndex === null || !basket[activeIndex]) {
+    alert("Bitte wähle zuerst ein Gericht im Warenkorb aus!");
+    return;
+  }
+
+  basket[activeIndex].amount += change;
+
+  if (basket[activeIndex].amount <= 0) {
+    basket.splice(activeIndex, 1);
+    activeIndex = null;
   }
   updateBasket();
-}
-
-function renderBasketTotals() {
-  let total = basket.reduce((sum, item) => sum + item.price * item.amount, 0);
-  document.getElementById("basket-totals").innerHTML =
-    getBasketTotalTemplate(total);
 }
 
 function placeOrder() {
   if (basket.length === 0) return;
-
-  const basketItems = document.getElementById("basket-items");
-  const basketTotals = document.getElementById("basket-totals");
-
+  alert("Vielen Dank für deine Bestellung!");
   basket = [];
+  activeIndex = null;
   updateBasket();
+  toggleBasket();
+}
 
-  basketItems.innerHTML = `
-    <div class="order-success">
-      <h3>Vielen Dank!</h3>
-      <p>Deine Testbestellung wurde erfolgreich simuliert.</p>
-    </div>
-  `;
-  basketTotals.innerHTML = "";
+
+function toggleAdminMenu() {
+    const overlay = document.getElementById('admin-overlay');
+    if (overlay.style.display === 'none' || overlay.style.display === '') {
+        overlay.style.display = 'flex';
+    } else {
+        overlay.style.display = 'none';
+        location.reload(); 
+    }
 }
-function getIcon(category) {
-  if (category.includes("Burger")) return "./img/main/burger.png";
-  if (category.includes("Pizza")) return "./img/main/pizza.png";
-  if (category.includes("Salat")) return "./img/main/salat.png";
-  return "";
-}
-function toggleBasket() {
-  document.getElementById("basket").classList.toggle("show");
-}
+
 function toggleCategoryView() {
-  window.scrollTo({ top: 500, behavior: "smooth" });
+    const closeList = document.getElementById("menu.close"); 
+    const openList = document.getElementById("menu.open");
+
+    if (closeList.style.display === "none" || closeList.style.display === "") {
+        closeList.style.display = "flex";
+        openList.style.display = "none";
+        closeList.innerHTML = `
+            <img src="./img/main/burger.png" alt="Burger Icon">
+            <h2>Burger</h2>
+        `;
+    } else {
+        closeList.style.display = "none";
+        openList.style.display = "block"; 
+    }
+}
+
+
+
+
+function updateMobileButtonVisibility() {
+  const btn = document.getElementById("mobile-basket-btn");
+  if (btn) {
+    if (basket.length > 0) {
+      btn.style.display = "flex";
+    } else {
+      btn.style.display = "none";
+    }
+  }
 }
