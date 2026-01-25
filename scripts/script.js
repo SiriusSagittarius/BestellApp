@@ -33,9 +33,6 @@ function renderFoodList(list) {
     .join("");
 }
 
-
-
-
 function findFoodById(id) {
   for (let cat of allFoods) {
     let found = cat.items.find((i) => i.id === id);
@@ -43,11 +40,7 @@ function findFoodById(id) {
   }
 }
 
-
-
-
-
-function changeActiveQty(change) {
+function changeFood(change) {
   if (activeIndex === null || !basket[activeIndex]) {
     alert("Bitte wähle zuerst ein Gericht im Warenkorb aus!");
     return;
@@ -71,36 +64,40 @@ function placeOrder() {
   toggleBasket();
 }
 
-
 function toggleAdminMenu() {
-    const overlay = document.getElementById('admin-overlay');
-    if (overlay.style.display === 'none' || overlay.style.display === '') {
-        overlay.style.display = 'flex';
-    } else {
-        overlay.style.display = 'none';
-        location.reload(); 
-    }
+  const overlay = document.getElementById("admin-overlay");
+  if (overlay.style.display === "none" || overlay.style.display === "") {
+    overlay.style.display = "flex";
+  } else {
+    overlay.style.display = "none";
+    location.reload();
+  }
 }
 
 function toggleCategoryView() {
-    const closeList = document.getElementById("menu.close"); 
-    const openList = document.getElementById("menu.open");
+  const closeList = document.getElementById("menu.close");
+  const openList = document.getElementById("menu.open");
 
-    if (closeList.style.display === "none" || closeList.style.display === "") {
-        closeList.style.display = "flex";
-        openList.style.display = "none";
-        closeList.innerHTML = `
+  if (closeList.style.display === "none" || closeList.style.display === "") {
+    closeList.style.display = "flex";
+    openList.style.display = "none";
+    closeList.innerHTML = `
             <img src="./img/main/burger.png" alt="Burger Icon">
             <h2>Burger</h2>
         `;
-    } else {
-        closeList.style.display = "none";
-        openList.style.display = "block"; 
-    }
+  } else {
+    closeList.style.display = "none";
+    openList.style.display = "block";
+  }
 }
 
+function toggleMenu() {
+  let closeButton = document.querySelector(".menu-close");
+  let openButton = document.querySelector(".menu-open");
 
-
+  closeButton.classList.toggle("d-none");
+  openButton.classList.toggle("d-none");
+}
 
 function updateMobileButtonVisibility() {
   const btn = document.getElementById("mobile-basket-btn");

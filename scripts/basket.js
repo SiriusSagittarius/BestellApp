@@ -32,8 +32,6 @@ function updateBasket() {
   updateMobileButtonVisibility();
 }
 
-
-
 function renderBasket() {
   const container = document.getElementById("basket-items");
   container.innerHTML = "";

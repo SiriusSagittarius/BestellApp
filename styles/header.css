@@ -1,3 +1,4 @@
+
 .header {
   background-color: var(--primary-color);
   height: clamp(40px, 12vw, 128px);
@@ -6,16 +7,13 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 0 clamp(20px, 8vw, 100px);
-  gap: 20px;
 }
 
 .header-box {
   width: 100%;
   display: flex;
   justify-content: flex-start;
-  align-items: center;
 }
 
 .header-logo {
@@ -23,17 +21,48 @@
   width: auto;
   filter: brightness(0) invert(1);
 }
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+}
+
+
+.header-box {
+  display: flex;
+  align-items: center;
+}
+.header {
+  background-color: var(--primary-color);
+  height: clamp(40px, 12vw, 128px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  padding: 0 clamp(20px, 8vw, 100px);
+}
+
+.header-box {
+  display: flex;
+  align-items: center;
+}
 
 .hamburger-menu {
-  width: 2.5rem;
-  height: 1.5rem;
+  width: 30px;
+  height: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .hamburger-menu span {
-  height: 0.25rem;
+  display: block;
+  height: 3px;
   width: 100%;
-  background-color: white;
+  background-color: var(--white);
+  border-radius: 3px;
 }

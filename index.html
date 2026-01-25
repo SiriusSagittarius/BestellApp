@@ -11,15 +11,18 @@
     />
     <title>BurgerHaase</title>
     <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="styles/foods.css" />
-    <link rel="stylesheet" href="styles/basket.css" />
-    <link rel="stylesheet" href="styles/footer.css" />
-    <link rel="stylesheet" href="styles/header.css" />
-    <link rel="stylesheet" href="styles/hero.css" />
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/media.css" />
-    <link rel="stylesheet" href="styles/menu.css" />
-    <link rel="stylesheet" href="styles/mobile.css" />
+    <link rel="stylesheet" href="styles/1-main.css" />
+    <link rel="stylesheet" href="styles/2-header.css" />
+    <link rel="stylesheet" href="styles/3-hero.css" />
+    <link rel="stylesheet" href="styles/4-footer.css" />
+    <link rel="stylesheet" href="styles/5-nav.css" />
+    <link rel="stylesheet" href="styles/6-foods.css" />
+    <link rel="stylesheet" href="styles/7-basket.css" />
+    <link rel="stylesheet" href="styles/8-media.css" />
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap/dist/css/bootstrap.css.map"
+    />
   </head>
   <body onload="loadFoodData()">
     <header class="header">
@@ -31,7 +34,7 @@
         />
       </div>
 
-      <div class="hamburger-menu" onclick="toggleAdminMenu()">
+      <div class="hamburger-menu" onclick="toggleMenu()">
         <span></span>
         <span></span>
         <span></span>
@@ -39,12 +42,15 @@
     </header>
 
     <div class="hero-section">
-      <img
-        src="./img/main/hero.jpg"
-        alt="Restaurant Banner"
-        class="hero-banner"
-      />
+      <picture>
+        <source media="(max-width: 550px)" srcset="./img/mobil/heroSmall.png" />
 
+        <img
+          src="./img/main/hero.jpg"
+          alt="Restaurant Banner"
+          class="hero-banner"
+        />
+      </picture>
       <div class="hero-logo-wrapper">
         <img
           src="./img/main/round_logo.png"
@@ -52,42 +58,45 @@
           class="hero-logo-round"
         />
       </div>
+    </div>
 
-      <div class="restaurant-title">
-        <h1><span>Burger</span>Haase</h1>
-        <p>⭐ 4.8 (250+)</p>
-        <p>
-          „Je höher der Preis, desto edler die Speise – hier sind alle glücklich! Wir verwenden ausschließlich Fleisch von unbekannter Herkunft. Dadurch sichern wir uns einen saugünstigen Preis. Um dir ein edles Gefühl beim Speisen zu vermitteln, werten wir den Artikel dann einfach auf, indem wir ihn für mindestens das 15-Fache verkaufen. Produkt kann Spuren von Holz, Leim oder herkömmlichem Bodendreck enthalten.“
-        </p>
-      </div>
+    <div class="restaurant-title">
+      <h1><span>Burger</span>Haase</h1>
+      <p>⭐ 4.8 (250+)</p>
+      <p>
+        "Produkt kann Spuren von Holz, Leim oder herkömmlichem Bodendreck
+        enthalten.“
+      </p>
     </div>
     <main class="main-container">
-      <div class="menu-close" id="menu.close"></div>
-      <div class="menu-open" id="menu.open"></div>
+      <div
+        class="menu-close d-none"
+        id="menu.close"
+        onclick="toggleMenu()"
+      ></div>
+      <div class="menu-open" id="menu.open" onclick="toggleMenu()"></div>
+      <picture>
+        <source
+          media="(max-width: 500px)"
+          srcset="./img/mobil/mobileBurger.png"
+        />
+      </picture>
+      <aside id="basket" class="basket-container">
+        <div id="basket-items"></div>
+        <div id="basket-totals"></div>
+      </aside>
     </main>
 
     <footer>
       <p>© 2024 BurgerHaase | Imprint | Cookie Preferences</p>
     </footer>
-
-    <button
-      id="mobile-basket-btn"
-      class="mobile-basket-btn"
-      onclick="toggleBasket()"
-    >
-      Warenkorb(<span id="mobile-basket-count">0</span>)
-    </button>
-    <aside id="basket" class="basket-container">
-      <div id="basket-items"></div>
-      <div id="basket-totals"></div>
-    </aside>
     <nav class="bottom-nav">
-      <div class="nav-item active" onclick="location.reload()">
+      <div class="nav-item" onclick="location.reload()">
         <img src="./img/nav/home.png" alt="Home" class="nav-icon-std" />
         <img src="./img/nav/hover-home.png" alt="Home" class="nav-icon-hover" />
       </div>
 
-      <div class="nav-item">
+      <div class="nav-item" onclick="toggleAdminMenu()">
         <img src="./img/nav/profile.png" alt="Profile" class="nav-icon-std" />
         <img
           src="./img/nav/hover-profile.png"
@@ -96,7 +105,7 @@
         />
       </div>
 
-      <div class="nav-item" onclick="toggleCategoryView()">
+      <div class="nav-item" onclick="toggleMenu()">
         <img src="./img/nav/card.png" alt="Speiseplan" class="nav-icon-std" />
         <img
           src="./img/nav/hover-card.png"
@@ -114,6 +123,14 @@
         />
       </div>
     </nav>
+    <button
+      id="mobile-basket-btn"
+      class="mobile-basket-btn"
+      onclick="toggleBasket()"
+    >
+      Warenkorb(<span id="mobile-basket-count">0</span>)
+    </button>
+
     <div id="admin-overlay" class="admin-overlay" style="display: none">
       <div class="overlay-content">
         <span class="close-overlay" onclick="toggleAdminMenu()">×</span>

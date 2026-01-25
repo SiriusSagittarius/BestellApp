@@ -1,0 +1,39 @@
+.header {
+  background-color: var(--primary-color);
+  height: clamp(40px, 12vw, 128px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 8vw, 100px);
+  gap: 20px;
+}
+
+.header-box {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.header-logo {
+  height: clamp(20px, 6vw, 60px);
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.hamburger-menu {
+  width: 2.5rem;
+  height: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger-menu span {
+  height: 0.25rem;
+  width: 100%;
+  background-color: white;
+}

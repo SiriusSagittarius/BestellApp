@@ -1,7 +1,9 @@
 function getFoodItemTemplate(dish, index) {
     return `
         <div class="food-card">
-            <img src="${dish.image}" alt="${dish.name}" class="food-image">
+            <div class="img-wrapper">
+                <img src="${dish.image}" alt="${dish.name}" class="food-image">
+            </div>
             
             <div class="food-info-center">
                 <div class="food-card-header">
